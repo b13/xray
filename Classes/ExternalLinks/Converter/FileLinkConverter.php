@@ -85,7 +85,7 @@ class FileLinkConverter extends Converter
     {
         $storages = $this->storageRepository->findAll();
         foreach ($storages as $storage) {
-            if (!$storage->isOnline()) {
+            if (!$storage->isOnline() || !$storage->isPublic()) {
                 continue;
             }
             $this->storageCache[$storage->getUid()] = $storage->getRootLevelFolder()->getPublicUrl();
